@@ -1,0 +1,3408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e3a8a">
+<title>SCHOOL SAATHI | School Management System</title>
+<style>
+:root {
+  --navy: #1e3a8a;
+  --navy2: #14285f;
+  --maroon: #7f1d3f;
+  --saffron: #f59e0b;
+  --ink: #17213b;
+  --muted: #718096;
+  --line: #e7ebf3;
+  --paper: #f4f6fb;
+  --white: #fff;
+  --shadow: 0 18px 45px rgba(20, 40, 95, .12);
+  --success: #0f766e;
+  --success-bg: #ccfbf1;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Welcome & Landing Screen */
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  background: linear-gradient(135deg, #12265e, #1e3a8a 58%, #7f1d3f);
+  padding: clamp(18px, 4vw, 58px);
+  gap: clamp(24px, 5vw, 70px);
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-screen:before, .login-screen:after {
+  content: "";
+  position: absolute;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  width: 420px;
+  height: 420px;
+  right: -120px;
+  top: -180px;
+}
+
+.login-screen:after {
+  width: 300px;
+  height: 300px;
+  right: 18%;
+  top: auto;
+  bottom: -190px;
+}
+
+.brand-panel {
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.brand-mark {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--saffron), #ffd47b);
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  font-size: 28px;
+  font-weight: 900;
+  box-shadow: 0 12px 28px #0003;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffd27a;
+  margin: 24px 0 10px;
+}
+
+.brand-panel h1 {
+  font-size: clamp(40px, 6vw, 74px);
+  line-height: .98;
+  margin: 0 0 16px;
+  letter-spacing: -3px;
+}
+
+.brand-panel h1 span {
+  color: #ffd27a;
+}
+
+.brand-panel p {
+  color: #e3e9ff;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: 0 0 18px;
+}
+
+.school-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #ffffff55;
+  background: #ffffff16;
+  padding: 14px 20px;
+  border-radius: 16px;
+  margin-top: 8px;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.25;
+  box-shadow: 0 12px 28px #07163835;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.welcome-info-btn {
+  border: 1px solid #ffffff70;
+  background: #ffffff1c;
+  color: #fff;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-weight: 750;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.welcome-info-btn:hover {
+  background: #ffffff2e;
+}
+
+.welcome-info-box {
+  margin-top: 20px;
+  background: #0d1d47d9;
+  border: 1px solid #ffffff45;
+  border-radius: 18px;
+  padding: 18px;
+  color: #eef3ff;
+  font-size: 12px;
+  line-height: 1.65;
+  box-shadow: 0 16px 36px #06102945;
+}
+
+.welcome-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.welcome-info-tile {
+  background: #ffffff12;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+
+.welcome-info-tile small {
+  display: block;
+  color: #c7d4fa;
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+.welcome-info-tile b {
+  color: #fff;
+  font-size: 12px;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  background: #ffffffed;
+  backdrop-filter: blur(18px);
+  border: 1px solid #ffffff80;
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  width: 100%;
+  max-width: 470px;
+  justify-self: center;
+  box-shadow: 0 28px 80px #08183e55;
+}
+
+.login-card h2 {
+  margin: 0 0 8px;
+  font-size: 27px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 750;
+  color: #34415e;
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  border: 1px solid #dce2ee;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  outline: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: #5575d6;
+  box-shadow: 0 0 0 3px #1e3a8a14;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 54px;
+}
+
+.show-pass {
+  position: absolute;
+  right: 8px;
+  top: 7px;
+  border: 0;
+  background: #eef2fb;
+  color: var(--navy);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.primary-btn {
+  border: 0;
+  background: linear-gradient(110deg, var(--navy), #3158ba);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 750;
+  font-size: 12px;
+  box-shadow: 0 9px 18px #1e3a8a28;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.primary-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* Dedicated Welcome Page (#welcomePage) */
+.welcome-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #12265e, #1e3a8a 58%, #7f1d3f);
+  padding: clamp(20px, 4vw, 56px);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-screen:before, .welcome-screen:after {
+  content: "";
+  position: absolute;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  width: 440px;
+  height: 440px;
+  right: -130px;
+  top: -170px;
+}
+
+.welcome-screen:after {
+  width: 320px;
+  height: 320px;
+  right: 16%;
+  top: auto;
+  bottom: -180px;
+}
+
+.welcome-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
+  background: #ffffff14;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffff40;
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 44px);
+  color: #fff;
+  box-shadow: 0 28px 80px #06143655;
+}
+
+.welcome-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--saffron), #ffd47b);
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  font-size: 28px;
+  font-weight: 900;
+  box-shadow: 0 12px 28px #0003;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffd27a;
+  margin: 22px 0 10px;
+}
+
+.welcome-shell h1 {
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: .98;
+  margin: 0 0 14px;
+  letter-spacing: -3px;
+}
+
+.welcome-shell h1 span {
+  color: #ffd27a;
+}
+
+.welcome-lead {
+  color: #e3e9ff;
+  line-height: 1.8;
+  max-width: 640px;
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+
+.school-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #ffffff55;
+  background: #ffffff18;
+  padding: 13px 20px;
+  border-radius: 16px;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.25;
+  box-shadow: 0 12px 28px #07163835;
+}
+
+.welcome-info-box {
+  margin-top: 24px;
+  background: #0b193fe0;
+  border: 1px solid #ffffff38;
+  border-radius: 20px;
+  padding: 20px;
+  color: #eef3ff;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.welcome-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+.welcome-info-tile {
+  background: #ffffff12;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.welcome-info-tile small {
+  display: block;
+  color: #c7d4fa;
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+.welcome-info-tile b {
+  color: #fff;
+  font-size: 12px;
+}
+
+.welcome-cta-bar {
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.go-home-btn {
+  border: 0;
+  background: linear-gradient(110deg, var(--saffron), #fbbf24);
+  color: #13224c;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-weight: 850;
+  font-size: 14px;
+  box-shadow: 0 12px 26px #00000038;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.go-home-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* Dedicated Home Page (#homePage) */
+.home-screen {
+  display: none;
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.home-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 14px clamp(18px, 3vw, 38px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 15;
+}
+
+.home-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-badge {
+  background: #eef2ff;
+  color: var(--navy);
+  border: 1px solid #c7d2fe;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.home-container {
+  max-width: 1420px;
+  margin: auto;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.home-hero {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 6px 18px #172f7608;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.home-hero h1 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -.6px;
+}
+
+.home-hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.home-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.welcome h1 {
+  font-size: clamp(22px, 3vw, 30px);
+  margin: 0 0 6px;
+  letter-spacing: -.7px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.date-chip {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #58647d;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 19px;
+  box-shadow: 0 6px 18px #172f7608;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  background: #edf2ff;
+}
+
+.stat strong {
+  display: block;
+  font-size: 27px;
+  margin: 13px 0 4px;
+  letter-spacing: -1px;
+}
+
+.stat small {
+  color: #8791a5;
+  font-size: 10px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 21px;
+  box-shadow: 0 6px 18px #172f7608;
+  margin-bottom: 20px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 17px;
+  flex-wrap: wrap;
+}
+
+.panel-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.panel-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* 14-Module Grid on Home Page */
+.modules-14-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.module-tile {
+  border: 1.5px solid var(--line);
+  background: #fcfdff;
+  border-radius: 15px;
+  padding: 17px;
+  text-align: left;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all .18s ease;
+}
+
+.module-tile:hover {
+  border-color: #6b88df;
+  background: #f4f7ff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px #1e3a8a12;
+}
+
+.module-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.module-tile-icon {
+  font-size: 22px;
+}
+
+.module-status-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.module-status-pill.unlocked {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.module-tile b {
+  font-size: 13px;
+  display: block;
+}
+
+.module-tile small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.module-tile-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  color: var(--navy);
+}
+
+/* Per-Module Login Gate Card */
+.gate-card {
+  max-width: 480px;
+  margin: 12px auto;
+  background: #fff;
+  border: 1.5px solid #dce3f3;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 14px 36px #172f7612;
+}
+
+.gate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #eef2ff;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.gate-error {
+  display: none;
+  color: #a11d3b;
+  background: #fff0f3;
+  border: 1px solid #ffd4de;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.search {
+  flex: 1;
+  min-width: 180px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 13px;
+  outline: none;
+  background: #fff;
+}
+
+.secondary-btn {
+  border: 1px solid #dce2ee;
+  background: #fff;
+  padding: 10px 13px;
+  border-radius: 10px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: #f8faff;
+  border-color: #b4c3eb;
+}
+
+.secondary-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.success-btn {
+  border: 0;
+  background: linear-gradient(110deg, #0d9488, #0f766e);
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 11px;
+  font-weight: 750;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.success-btn:hover {
+  filter: brightness(1.06);
+}
+
+.danger-btn {
+  border: 0;
+  background: linear-gradient(110deg, #dc2626, #b91c1c);
+  color: #fff;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-weight: 750;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.danger-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.danger-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.violet-btn {
+  border: 0;
+  background: linear-gradient(110deg, #6d28d9, #5b21b6);
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 11px;
+  font-weight: 750;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.violet-btn:hover {
+  filter: brightness(1.06);
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 650px;
+  background: #fff;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #edf0f6;
+  font-size: 11px;
+}
+
+th {
+  background: #f7f8fc;
+  color: #718096;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.empty {
+  text-align: center;
+  color: #8791a5;
+  padding: 28px;
+  font-size: 12px;
+}
+
+.module-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.module-form .full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.notice {
+  background: #fff8e9;
+  border: 1px solid #ffe1a8;
+  color: #875514;
+  padding: 12px;
+  border-radius: 11px;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+.software-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.info-tile {
+  background: #f7f8fc;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.info-tile small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+.info-tile b {
+  font-size: 12px;
+}
+
+/* Integrated Result Management Portal Styles */
+.rmp-subnav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #f7f8fc;
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.rmp-tab {
+  border: 0;
+  background: transparent;
+  color: #475569;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .18s ease;
+}
+
+.rmp-tab:hover {
+  background: #e8eefb;
+  color: var(--navy);
+}
+
+.rmp-tab.active {
+  background: linear-gradient(110deg, var(--navy), #3158ba);
+  color: #fff;
+  box-shadow: 0 6px 14px #1e3a8a28;
+}
+
+.rmp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rmp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rmp-meta-strip {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 12px 16px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.rmp-comb-strip {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  padding: 14px 16px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rmp-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rmp-summary-card {
+  background: #f8faff;
+  border: 1px solid #dbe4f7;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.rmp-summary-card span {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--muted);
+  font-weight: 750;
+  margin-bottom: 5px;
+}
+
+.rmp-summary-card strong {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.rmp-mark-input {
+  width: 110px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+}
+
+.rmp-mark-input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px #1e3a8a16;
+}
+
+.badge-pass {
+  background: var(--success-bg);
+  color: var(--success);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 10px;
+  display: inline-block;
+}
+
+.badge-fail {
+  background: var(--danger-bg);
+  color: var(--danger);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 10px;
+  display: inline-block;
+}
+
+.count-pill {
+  background: #e0e7ff;
+  color: var(--navy);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.rmp-profile-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  background: #f8faff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 12px;
+}
+
+.rmp-alert {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cred-hint {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #f1f5f9;
+  border-left: 3px solid var(--navy);
+  border-radius: 8px;
+  font-size: 11px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* Modal Backdrop for Module Login, Marksheet & Confirmations */
+.rmp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .56);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.rmp-modal-backdrop.open {
+  display: flex;
+}
+
+.rmp-modal {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  max-width: 920px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  box-shadow: 0 25px 65px rgba(15, 23, 42, .28);
+}
+
+.rmp-modal.login-modal-card {
+  max-width: 450px;
+}
+
+.rmp-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.rmp-modal-head h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: #172f76;
+  color: #fff;
+  padding: 13px 17px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  z-index: 60;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .25s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1180px) {
+  .modules-14-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1050px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rmp-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .welcome-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .welcome-screen {
+    padding: 20px 14px;
+  }
+  .welcome-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .brand-mark {
+    margin: auto;
+  }
+  .welcome-shell h1 {
+    font-size: 44px;
+  }
+  .welcome-cta-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .go-home-btn {
+    justify-content: center;
+  }
+  .welcome-info-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .login-card {
+    max-width: 520px;
+  }
+  .modules-14-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: 20px 0 45px #08183e30;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main {
+    margin-left: 0;
+  }
+  .menu-btn {
+    display: block;
+  }
+  .topbar {
+    height: 68px;
+    padding: 0 15px;
+  }
+  .profile .profile-copy {
+    display: none;
+  }
+  .content {
+    padding: 20px 15px;
+  }
+  .welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .date-chip {
+    display: none;
+  }
+  .software-info {
+    grid-template-columns: 1fr;
+  }
+  .module-form, .rmp-grid-2, .rmp-profile-card {
+    grid-template-columns: 1fr;
+  }
+  .module-form .full {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .modules-14-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 430px) {
+  .stats {
+    gap: 9px;
+  }
+  .stat {
+    padding: 14px;
+  }
+  .stat strong {
+    font-size: 23px;
+  }
+  .logout {
+    padding: 8px;
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .welcome-screen, .home-screen, .sidebar, .topbar, .toast, .no-print {
+    display: none !important;
+  }
+  .main {
+    margin-left: 0 !important;
+  }
+  .content {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .panel {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .rmp-mark-input {
+    border: none !important;
+    padding: 0 !important;
+    width: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<!-- 1. DEDICATED WELCOME PAGE (#welcomePage) -->
+<section class="welcome-screen" id="welcomePage" aria-label="Welcome Page">
+  <div class="welcome-shell">
+    <div class="welcome-top">
+      <div>
+        <div class="brand-mark">SS</div>
+        <div class="eyebrow">Welcome · Smart Campus &amp; Better Learning</div>
+        <h1>SCHOOL <span>SAATHI</span></h1>
+        <p class="welcome-lead">
+          Welcome to the SCHOOL SAATHI portal. The Welcome Page and Home Page are separated so you can review software details here first and then open the 14-module Home Page.
+        </p>
+      </div>
+      <div class="school-pill">✦ &nbsp; ANDHRA EDUCATION SOCIETY</div>
+    </div>
+
+    <div class="welcome-info-box" id="welcomeSoftwareInfo">
+      <strong>ⓘ Software Information</strong>
+      <div class="welcome-info-grid">
+        <div class="welcome-info-tile"><small>Software Name</small><b>SCHOOL SAATHI</b></div>
+        <div class="welcome-info-tile"><small>Developed By</small><b>LOVELY SAKHA SOLUTION</b></div>
+        <div class="welcome-info-tile"><small>School (Software Info)</small><b>ANDHRA EDUCATION SOCIETY</b></div>
+        <div class="welcome-info-tile"><small>School (Branding)</small><b>ANDHRA EDUCATION SOCIETY</b></div>
+        <div class="welcome-info-tile"><small>Application Type</small><b>Browser-based frontend prototype</b></div>
+        <div class="welcome-info-tile"><small>Data Storage</small><b>This browser · Local storage</b></div>
+      </div>
+      <div style="font-size:11px;color:#dbeafe">
+        <b>Note:</b> This standalone HTML demo stores records only in this browser (<code>localStorage</code>) without cross-device sync or server-side security. Opening any of the 14 modules on the Home Page requires User ID and Password login (<code>SRV_AES_ITO_123</code> / <code>SRV_AESito_1230</code> or <code>admin@123</code> / <code>admin@1234#</code>).
+      </div>
+    </div>
+
+    <div class="welcome-cta-bar">
+      <span style="font-size:12px;color:#dbeafe">Step 1: Welcome &amp; Software Info &rarr; Step 2: Home Page (14 Modules) &rarr; Step 3: Module Login</span>
+      <button class="go-home-btn" type="button" id="goToHomePageBtn">
+        Go to Home Page &rarr;
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. DEDICATED HOME PAGE (#homePage) WITH ALL 14 MODULES -->
+<section class="home-screen" id="homePage" aria-label="Home Page — 14 Modules">
+  <header class="home-topbar">
+    <div class="home-brand-group">
+      <div class="mini-logo">SS</div>
+      <div>
+        <strong style="font-size:16px;display:block">SCHOOL SAATHI</strong>
+        <span style="font-size:11px;color:var(--muted)">ANDHRA EDUCATION SOCIETY</span>
+      </div>
+      <span class="home-badge">Home Page · 14 Modules</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="secondary-btn" type="button" id="homeLockAllBtn">🔒 Lock All Modules</button>
+      <button class="secondary-btn" type="button" id="backToWelcomeBtn">&larr; Welcome Page</button>
+    </div>
+  </header>
+
+  <div class="home-container">
+    <div class="home-hero">
+      <div>
+        <h1>Home Page — 14 Modules</h1>
+        <p>Select any of the 14 modules below. You will be prompted for User ID and Password before opening the selected module panel.</p>
+      </div>
+      <div class="home-pills">
+        <span class="count-pill" id="homeUnlockedPill">0 / 14 Unlocked</span>
+        <span class="date-chip">📅 ${new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Select a Module (1 to 14)</h3>
+          <p>Each module requires User ID and Password login to open its workspace panel</p>
+        </div>
+      </div>
+      <div class="modules-14-grid" id="homeModules14Grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WORKSPACE PANEL VIEW (#workspacePage) -->
+<div class="app" id="workspacePage">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="mini-logo">SS</div>
+      <div>
+        <strong>SCHOOL SAATHI</strong>
+        <small>ANDHRA EDUCATION SOCIETY</small>
+      </div>
+    </div>
+    <div class="nav-label">14 MODULES</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-bottom">SCHOOL SAATHI · Version 1.0<br>© LOVELY SAKHA SOLUTION</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+        <div>
+          <div class="crumb" id="topCrumb">SCHOOL SAATHI / WORKSPACE</div>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+      </div>
+      <div class="profile">
+        <div class="avatar" id="topAvatar">A</div>
+        <div class="profile-copy">
+          <b style="font-size:11px" id="topRoleLabel">Authenticated User</b>
+          <small id="topSessionSub">Module Active</small>
+        </div>
+        <button class="secondary-btn" type="button" id="workspaceToHomeBtn">▦ Home Page</button>
+        <button class="logout" id="logoutBtn">Welcome ↗</button>
+      </div>
+    </header>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<!-- MODULE LOGIN MODAL -->
+<div class="rmp-modal-backdrop" id="moduleLoginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="moduleLoginModalTitle">
+  <div class="rmp-modal login-modal-card">
+    <div class="rmp-modal-head">
+      <h3 id="moduleLoginModalTitle">Module Login</h3>
+      <button class="secondary-btn" type="button" id="closeModuleLoginBtn">✕</button>
+    </div>
+    <div class="gate-badge" id="modalGateBadge">🔒 Authentication Required</div>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:12px" id="modalGateDesc">
+      Enter User ID and Password to open this module panel.
+    </p>
+    <form id="moduleLoginForm">
+      <div class="field">
+        <label for="modalUserId">USER ID</label>
+        <input id="modalUserId" autocomplete="username" placeholder="Enter User ID" required>
+      </div>
+      <div class="field">
+        <label for="modalPassword">PASSWORD</label>
+        <div class="password-wrap">
+          <input id="modalPassword" type="password" autocomplete="current-password" placeholder="Enter Password" required>
+          <button class="show-pass" type="button" id="modalShowPass">SHOW</button>
+        </div>
+      </div>
+      <div class="form-actions" style="margin-top:14px">
+        <button class="primary-btn" type="submit" style="flex:1">Login &amp; Open Panel &rarr;</button>
+        <button class="secondary-btn" type="button" id="cancelModuleLoginBtn">Cancel</button>
+      </div>
+      <div class="gate-error" id="modalLoginError">Incorrect User ID or Password. Please try again.</div>
+      <div class="cred-hint">
+        <b>Credentials:</b> <code>SRV_AES_ITO_123</code> / <code>SRV_AESito_1230</code> or <code>admin@123</code> / <code>admin@1234#</code>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MARKSHEET / INSPECT MODAL -->
+<div class="rmp-modal-backdrop" id="rmpModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="rmpModalTitle">
+  <div class="rmp-modal">
+    <div class="rmp-modal-head">
+      <h3 id="rmpModalTitle">Student Marksheet</h3>
+      <div style="display:flex;gap:8px" class="no-print">
+        <button class="secondary-btn" type="button" onclick="window.print()">🖨 Print</button>
+        <button class="secondary-btn" type="button" id="rmpCloseModalBtn">✕ Close</button>
+      </div>
+    </div>
+    <div id="rmpModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_ID = 'SRV_AES_ITO_123';
+const ADMIN_PASSWORD = 'SRV_AESito_1230';
+const ALT_ADMIN_ID = 'admin@123';
+const ALT_ADMIN_PASSWORD = 'admin@1234#';
+
+function isValidCredentials(id, pw) {
+  const cleanId = String(id || '').trim();
+  const cleanPw = String(pw || '');
+  return (
+    (cleanId === ADMIN_ID && cleanPw === ADMIN_PASSWORD) ||
+    (cleanId === ALT_ADMIN_ID && cleanPw === ALT_ADMIN_PASSWORD)
+  );
+}
+
+/* Exact 14 modules on the Home Page */
+const MODULE_ORDER = [
+  'Dashboard',
+  'Student Management',
+  'Teacher Management',
+  'Attendance Management',
+  'Fees Management',
+  'Examination Management',
+  'Results Management',
+  'Admit Card Generation',
+  'Class Routine',
+  'Transport Management',
+  'School Notices',
+  'Student ID Cards',
+  'School Reports',
+  'Software Information'
+];
+
+const modules = {
+  'Dashboard': {
+    icon: '▦',
+    desc: 'School overview counters, quick actions, and recent saved activity.'
+  },
+  'Student Management': {
+    icon: '🎓',
+    desc: 'Add and maintain student records.',
+    fields: [
+      ['Student Name', 'text', 'required'],
+      ['Admission Number', 'text', 'required'],
+      ['Class', 'text', 'required'],
+      ['Section', 'text'],
+      ['Date of Birth', 'date'],
+      ['Parent / Guardian', 'text'],
+      ['Mobile Number', 'tel'],
+      ['Address', 'textarea']
+    ]
+  },
+  'Teacher Management': {
+    icon: '👩‍🏫',
+    desc: 'Maintain teaching and staff information.',
+    fields: [
+      ['Teacher Name', 'text', 'required'],
+      ['Employee ID', 'text', 'required'],
+      ['Subject', 'text'],
+      ['Class / Department', 'text'],
+      ['Mobile Number', 'tel'],
+      ['Email', 'email'],
+      ['Joining Date', 'date']
+    ]
+  },
+  'Attendance Management': {
+    icon: '✓',
+    desc: 'Record daily student or staff attendance.',
+    fields: [
+      ['Name / ID', 'text', 'required'],
+      ['Class / Department', 'text'],
+      ['Date', 'date', 'required'],
+      ['Attendance Status', 'select', 'required', 'Present|Absent|Late|Leave'],
+      ['Remarks', 'textarea']
+    ]
+  },
+  'Fees Management': {
+    icon: '₹',
+    desc: 'Record fee collections and payment status.',
+    fields: [
+      ['Student Name', 'text', 'required'],
+      ['Admission Number', 'text'],
+      ['Class', 'text'],
+      ['Fee Type', 'text', 'required'],
+      ['Amount (₹)', 'number', 'required'],
+      ['Payment Date', 'date'],
+      ['Payment Status', 'select', 'required', 'Paid|Pending|Partial'],
+      ['Receipt Number', 'text']
+    ]
+  },
+  'Examination Management': {
+    icon: '📝',
+    desc: 'Create examination schedules and details.',
+    fields: [
+      ['Examination Name', 'text', 'required'],
+      ['Class', 'text', 'required'],
+      ['Subject', 'text', 'required'],
+      ['Exam Date', 'date', 'required'],
+      ['Start Time', 'time'],
+      ['Maximum Marks', 'number'],
+      ['Room', 'text']
+    ]
+  },
+  'Results Management': {
+    icon: '🏆',
+    desc: 'Integrated Result Management Portal: enter subject marks, calculate Term 1 / Term 2 totals & percentages, manage class roll numbers, and view student marksheets.'
+  },
+  'Admit Card Generation': {
+    icon: '🎫',
+    desc: 'Create an exam admit-card record for a student.',
+    fields: [
+      ['Student Name', 'text', 'required'],
+      ['Admission Number', 'text', 'required'],
+      ['Class / Section', 'text', 'required'],
+      ['Examination', 'text', 'required'],
+      ['Roll Number', 'text', 'required'],
+      ['Exam Centre', 'text'],
+      ['Exam Date', 'date']
+    ]
+  },
+  'Class Routine': {
+    icon: '🗓',
+    desc: 'Maintain class timetable entries.',
+    fields: [
+      ['Class', 'text', 'required'],
+      ['Day', 'select', 'required', 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday'],
+      ['Period', 'text', 'required'],
+      ['Subject', 'text', 'required'],
+      ['Teacher', 'text'],
+      ['Start Time', 'time'],
+      ['End Time', 'time'],
+      ['Room', 'text']
+    ]
+  },
+  'Transport Management': {
+    icon: '🚌',
+    desc: 'Manage routes, vehicles and student transport.',
+    fields: [
+      ['Route Name', 'text', 'required'],
+      ['Vehicle Number', 'text', 'required'],
+      ['Driver Name', 'text'],
+      ['Driver Contact', 'tel'],
+      ['Pickup Point', 'text'],
+      ['Assigned Class / Student', 'text'],
+      ['Monthly Fee (₹)', 'number']
+    ]
+  },
+  'School Notices': {
+    icon: '📢',
+    desc: 'Publish announcements for students and staff.',
+    fields: [
+      ['Notice Title', 'text', 'required'],
+      ['Notice Date', 'date', 'required'],
+      ['Audience', 'select', 'required', 'All|Students|Teachers|Parents'],
+      ['Description', 'textarea', 'required']
+    ]
+  },
+  'Student ID Cards': {
+    icon: '🪪',
+    desc: 'Save student identity-card details.',
+    fields: [
+      ['Student Name', 'text', 'required'],
+      ['Admission Number', 'text', 'required'],
+      ['Class / Section', 'text', 'required'],
+      ['Blood Group', 'text'],
+      ['Parent Contact', 'tel'],
+      ['Address', 'textarea']
+    ]
+  },
+  'School Reports': {
+    icon: '📊',
+    desc: 'Create and store report notes for school operations.',
+    fields: [
+      ['Report Title', 'text', 'required'],
+      ['Report Category', 'select', 'required', 'Academic|Attendance|Fees|Staff|Transport|Other'],
+      ['From Date', 'date'],
+      ['To Date', 'date'],
+      ['Prepared By', 'text'],
+      ['Summary', 'textarea']
+    ]
+  },
+  'Software Information': {
+    icon: 'ⓘ',
+    desc: 'View software identity, developer details, and local storage notice.'
+  }
+};
+
+/* Result Portal Constants */
+const RMP_EXAMS = [
+  { id: 'periodic', name: 'Periodic Test', max: 10 },
+  { id: 'copy', name: 'Notebook / Copy Submission', max: 5 },
+  { id: 'enrich', name: 'Subject Enrichment', max: 5 },
+  { id: 'halfyearly', name: 'Half Yearly Exam', max: 80 },
+  { id: 'annual', name: 'Annual Exam', max: 80 },
+  { id: 'practical', name: 'Practicals', max: 30 }
+];
+
+const RMP_SUBJECTS = [
+  'English',
+  'Hindi',
+  'Mathematics',
+  'Science',
+  'Social Science',
+  'Computer Science'
+];
+
+const storageKey = 'schoolSaathiRecords_v1';
+const rmpStorageKey = 'schoolSaathiResultPortal_v1';
+
+let records = loadSchoolRecords();
+let rmpData = loadRmpData();
+
+/* Active top-level view: 'welcome' | 'home' | 'workspace' */
+let currentView = 'welcome';
+/* Per-module login state: EVERY module requires login before opening */
+let unlockedModules = {};
+let activeAuthenticatedUser = '';
+let pendingLoginModule = null;
+
+/* UI state for Results Management panel */
+let rmpUiState = {
+  activeTab: 'marks-entry',
+  selectedExam: 'periodic',
+  selectedSubject: 'English',
+  selectedClass: 10,
+  marksTableVisible: false,
+  combinedTableVisible: false,
+  combinedTerm: 'TERM1',
+  addClass: 10,
+  addRoll: 1,
+  viewClassFilter: 'ALL',
+  studentViewClass: 10,
+  studentViewRoll: null,
+  studentViewTab: 'result',
+  studentViewTerm: 'TERM1',
+  pendingConfirmAction: null
+};
+
+function getDefaultRmpData() {
+  return {
+    students: [
+      { classNum: 10, rollNo: 1, name: 'Aarav Sharma', fatherName: 'Rajesh Sharma', mobile: '9876543210' },
+      { classNum: 10, rollNo: 2, name: 'Ananya Verma', fatherName: 'Suresh Verma', mobile: '9876543211' },
+      { classNum: 10, rollNo: 3, name: 'Rohan Gupta', fatherName: 'Mohan Gupta', mobile: '9876543212' }
+    ],
+    marks: {
+      '10_1': {
+        periodic: { English: 9, Hindi: 8, Mathematics: 10, Science: 9, 'Social Science': 8, 'Computer Science': 10 },
+        copy: { English: 5, Hindi: 4, Mathematics: 5, Science: 5, 'Social Science': 4, 'Computer Science': 5 },
+        enrich: { English: 5, Hindi: 5, Mathematics: 4, Science: 5, 'Social Science': 5, 'Computer Science': 5 },
+        halfyearly: { English: 68, Hindi: 64, Mathematics: 76, Science: 71, 'Social Science': 66, 'Computer Science': 75 },
+        annual: { English: 72, Hindi: 69, Mathematics: 78, Science: 74, 'Social Science': 70, 'Computer Science': 77 },
+        practical: { English: 26, Hindi: 25, Mathematics: 28, Science: 27, 'Social Science': 26, 'Computer Science': 29 }
+      }
+    }
+  };
+}
+
+function loadSchoolRecords() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (err) {
+    return {};
+  }
+}
+
+function loadRmpData() {
+  try {
+    const raw = localStorage.getItem(rmpStorageKey);
+    if (!raw) return getDefaultRmpData();
+    const parsed = JSON.parse(raw);
+    return {
+      students: Array.isArray(parsed.students) ? parsed.students : [],
+      marks: parsed.marks && typeof parsed.marks === 'object' ? parsed.marks : {}
+    };
+  } catch (err) {
+    return getDefaultRmpData();
+  }
+}
+
+function save() {
+  localStorage.setItem(storageKey, JSON.stringify(records));
+}
+
+function saveRmp() {
+  localStorage.setItem(rmpStorageKey, JSON.stringify(rmpData));
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function updateSidebarLocks() {
+  document.querySelectorAll('[data-lock-badge]').forEach(badge => {
+    const modName = badge.dataset.lockBadge;
+    badge.textContent = unlockedModules[modName] ? '🔓' : '🔒';
+  });
+
+  const roleEl = document.getElementById('topRoleLabel');
+  const subEl = document.getElementById('topSessionSub');
+  const unlockedCount = Object.keys(unlockedModules).filter(k => unlockedModules[k]).length;
+
+  if (activeAuthenticatedUser) {
+    roleEl.textContent = activeAuthenticatedUser;
+    subEl.textContent = `${unlockedCount} of ${MODULE_ORDER.length} modules unlocked`;
+  } else {
+    roleEl.textContent = 'Per-Module Login Gate';
+    subEl.textContent = unlockedCount > 0 ? `${unlockedCount} module(s) unlocked` : 'Login required per module';
+  }
+}
+
+function enterHomePage() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  pendingLoginModule = null;
+  updateSidebarLocks();
+  render('Home');
+}
+
+function lockAllModules() {
+  unlockedModules = {};
+  activeAuthenticatedUser = '';
+  pendingLoginModule = null;
+  updateSidebarLocks();
+  toast('All modules locked — login required per module');
+  render('Home');
+}
+
+/* Sync any students added in School Saathi's Student Management module into RMP roster */
+function syncSchoolStudentsToRmp() {
+  const schoolStuList = records['Student Management'] || [];
+  let addedCount = 0;
+
+  schoolStuList.forEach(rec => {
+    const rawName = (rec.f0 || '').trim();
+    if (!rawName) return;
+    const clsMatch = String(rec.f2 || '').match(/\d+/);
+    const classNum = clsMatch ? Math.min(12, Math.max(1, parseInt(clsMatch[0], 10))) : 10;
+    const admStr = String(rec.f1 || '').trim();
+    const rollMatch = admStr.match(/\d+/);
+    let rollNo = rollMatch ? parseInt(rollMatch[0], 10) : 0;
+
+    const existingInClass = rmpData.students.filter(s => s.classNum === classNum);
+    const existsByName = existingInClass.some(s => s.name.toLowerCase() === rawName.toLowerCase());
+    if (existsByName) return;
+
+    if (!rollNo || rollNo < 1 || rollNo > 72 || existingInClass.some(s => s.rollNo === rollNo)) {
+      for (let r = 1; r <= 72; r++) {
+        if (!existingInClass.some(s => s.rollNo === r)) {
+          rollNo = r;
+          break;
+        }
+      }
+    }
+
+    if (rollNo >= 1 && rollNo <= 72) {
+      rmpData.students.push({
+        classNum,
+        rollNo,
+        name: rawName,
+        fatherName: (rec.f5 || '').trim() || '-',
+        mobile: (rec.f6 || '').trim() || '-'
+      });
+      addedCount++;
+    }
+  });
+
+  if (addedCount > 0) {
+    rmpData.students.sort((a, b) => a.classNum - b.classNum || a.rollNo - b.rollNo);
+    saveRmp();
+  }
+  return addedCount;
+}
+
+function allCount() {
+  const schoolTotal = Object.values(records).reduce((n, a) => n + a.length, 0);
+  return schoolTotal + rmpData.students.length;
+}
+
+function count(key) {
+  if (key === 'Student Management') {
+    const schoolStu = (records['Student Management'] || []).length;
+    return Math.max(schoolStu, rmpData.students.length);
+  }
+  if (key === 'Results Management') {
+    const marksCount = Object.keys(rmpData.marks || {}).length;
+    return marksCount + rmpData.students.length;
+  }
+  if (key === 'Dashboard') {
+    return allCount();
+  }
+  if (key === 'Software Information') {
+    return 1;
+  }
+  return (records[key] || []).length;
+}
+
+function buildSidebarNavHtml() {
+  return MODULE_ORDER.map(name => {
+    const m = modules[name];
+    const unlocked = !!unlockedModules[name];
+    return `
+      <button type="button" data-module="${esc(name)}">
+        <span class="nav-btn-left"><span class="nav-icon">${m.icon}</span>${esc(name)}</span>
+        <span class="lock-tag" data-lock-badge="${esc(name)}">${unlocked ? '🔓' : '🔒'}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function updateLockIndicators() {
+  document.querySelectorAll('[data-lock-badge]').forEach(badge => {
+    const modName = badge.dataset.lockBadge;
+    badge.textContent = unlockedModules[modName] ? '🔓' : '🔒';
+  });
+
+  const unlockedCount = MODULE_ORDER.filter(k => unlockedModules[k]).length;
+  const pill = document.getElementById('homeUnlockedPill');
+  if (pill) {
+    pill.textContent = `${unlockedCount} / ${MODULE_ORDER.length} Unlocked`;
+  }
+
+  const roleEl = document.getElementById('topRoleLabel');
+  const subEl = document.getElementById('topSessionSub');
+  if (roleEl && subEl) {
+    roleEl.textContent = activeAuthenticatedUser || 'Module Session';
+    subEl.textContent = `${unlockedCount} of ${MODULE_ORDER.length} modules unlocked`;
+  }
+}
+
+function switchTopView(viewName) {
+  currentView = viewName;
+  const welcomeEl = document.getElementById('welcomePage');
+  const homeEl = document.getElementById('homePage');
+  const workspaceEl = document.getElementById('workspacePage');
+
+  welcomeEl.style.display = viewName === 'welcome' ? 'flex' : 'none';
+  homeEl.style.display = viewName === 'home' ? 'block' : 'none';
+  workspaceEl.style.display = viewName === 'workspace' ? 'block' : 'none';
+
+  if (viewName === 'home') {
+    renderHomeModulesGrid();
+    updateLockIndicators();
+  }
+}
+
+function renderHomeModulesGrid() {
+  const grid = document.getElementById('homeModules14Grid');
+  if (!grid) return;
+
+  grid.innerHTML = MODULE_ORDER.map((name, idx) => {
+    const m = modules[name];
+    const isUnlocked = !!unlockedModules[name];
+    return `
+      <button class="module-tile" type="button" data-select-module="${esc(name)}">
+        <div class="module-tile-top">
+          <span class="module-tile-icon">${m.icon}</span>
+          <span class="module-status-pill ${isUnlocked ? 'unlocked' : ''}">${isUnlocked ? '🔓 Unlocked' : `🔒 ${idx + 1} / 14`}</span>
+        </div>
+        <b>${esc(name)}</b>
+        <small>${esc(m.desc)}</small>
+        <div class="module-tile-foot">${isUnlocked ? 'Open Panel →' : 'Login (User ID & Password) →'}</div>
+      </button>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-select-module]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      requestModuleAccess(btn.dataset.selectModule);
+    });
+  });
+}
+
+function openModuleLoginModal(moduleName) {
+  pendingLoginModule = moduleName;
+  const m = modules[moduleName];
+  document.getElementById('moduleLoginModalTitle').textContent = `${moduleName} — Login`;
+  document.getElementById('modalGateBadge').textContent = `🔒 Module Login · ${moduleName}`;
+  document.getElementById('modalGateDesc').textContent =
+    `Enter User ID and Password to open ${m.icon} ${moduleName}.`;
+  document.getElementById('modalLoginError').style.display = 'none';
+  document.getElementById('moduleLoginForm').reset();
+  document.getElementById('modalPassword').type = 'password';
+  document.getElementById('modalShowPass').textContent = 'SHOW';
+  document.getElementById('moduleLoginModalBackdrop').classList.add('open');
+  setTimeout(() => document.getElementById('modalUserId').focus(), 30);
+}
+
+function closeModuleLoginModal() {
+  pendingLoginModule = null;
+  document.getElementById('moduleLoginModalBackdrop').classList.remove('open');
+}
+
+function requestModuleAccess(moduleName) {
+  if (!MODULE_ORDER.includes(moduleName)) return;
+  if (unlockedModules[moduleName]) {
+    openWorkspaceModule(moduleName);
+    return;
+  }
+  openModuleLoginModal(moduleName);
+}
+
+function openWorkspaceModule(moduleName) {
+  syncSchoolStudentsToRmp();
+  switchTopView('workspace');
+  render(moduleName);
+}
+
+function lockAllModules() {
+  unlockedModules = {};
+  activeAuthenticatedUser = '';
+  pendingLoginModule = null;
+  updateLockIndicators();
+  if (currentView === 'home') {
+    renderHomeModulesGrid();
+  } else if (currentView === 'workspace') {
+    switchTopView('home');
+  }
+  toast('All 14 modules locked — login required to open any module');
+}
+
+function renderDashboard() {
+  return `
+    <div class="welcome">
+      <div>
+        <h1>Good day, Administrator 👋</h1>
+        <p>Here is your school overview. Keep your campus running smoothly.</p>
+      </div>
+      <div class="date-chip">📅 ${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-top">Total Students <span class="stat-icon">🎓</span></div>
+        <strong>${count('Student Management')}</strong>
+        <small>Student records saved</small>
+      </div>
+      <div class="stat">
+        <div class="stat-top">Total Teachers <span class="stat-icon">👩‍🏫</span></div>
+        <strong>${count('Teacher Management')}</strong>
+        <small>Teacher records saved</small>
+      </div>
+      <div class="stat">
+        <div class="stat-top">Fee Entries <span class="stat-icon">₹</span></div>
+        <strong>${count('Fees Management')}</strong>
+        <small>Fee transactions recorded</small>
+      </div>
+      <div class="stat">
+        <div class="stat-top">Total Records <span class="stat-icon">▦</span></div>
+        <strong>${allCount()}</strong>
+        <small>Across all modules</small>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Quick access (14 Modules)</h3>
+          <p>Jump to any module (each requires login if locked)</p>
+        </div>
+      </div>
+      <div class="quick-grid">
+        ${MODULE_ORDER.slice(0, 8).map(name => {
+          const m = modules[name];
+          return `
+            <button class="quick" type="button" data-go="${esc(name)}">
+              <span>${m.icon}</span>
+              <b>${esc(name)}</b>
+              <small>${unlockedModules[name] ? '🔓 Unlocked' : '🔒 Login required'} · ${count(name)} records</small>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Recent activity</h3>
+          <p>Your latest saved entries</p>
+        </div>
+      </div>
+      ${recentTable()}
+    </div>
+  `;
+}
+
+function recentTable() {
+  let rows = [];
+  Object.entries(records).forEach(([k, arr]) => arr.forEach(r => rows.push({ ...r, _module: k })));
+  rmpData.students.forEach(s => rows.push({
+    _module: 'Results Management',
+    summary: `Class ${s.classNum} · Roll ${s.rollNo} — ${s.name}`,
+    _created: s._created || Date.now()
+  }));
+  rows.sort((a, b) => (b._created || 0) - (a._created || 0));
+  rows = rows.slice(0, 6);
+  if (!rows.length) {
+    return '<div class="empty">No activity yet. Start by adding a record to any module.</div>';
+  }
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Module</th><th>Record</th><th>Created</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td>${esc(r._module)}</td>
+              <td>${esc(r.summary || Object.values(r).find(v => typeof v === 'string' && v) || 'New record')}</td>
+              <td>${new Date(r._created).toLocaleDateString('en-IN')}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderModule(name) {
+  const m = modules[name];
+  const arr = records[name] || [];
+  return `
+    <div class="welcome">
+      <div>
+        <h1>${m.icon} ${esc(name)}</h1>
+        <p>${esc(m.desc)}</p>
+      </div>
+      <button class="secondary-btn" type="button" data-go="Home">&larr; Back to 14 Modules</button>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Add new record</h3>
+          <p>Complete the fields below and save.</p>
+        </div>
+      </div>
+      <form id="recordForm" class="module-form">
+        ${m.fields.map((f, i) => {
+          const [label, type, req, opts] = f;
+          const full = type === 'textarea';
+          const control = type === 'select'
+            ? `<select name="f${i}" ${req === 'required' ? 'required' : ''}><option value="">Select ${esc(label.toLowerCase())}</option>${opts.split('|').map(o => `<option>${esc(o)}</option>`).join('')}</select>`
+            : type === 'textarea'
+              ? `<textarea name="f${i}" rows="3" ${req === 'required' ? 'required' : ''}></textarea>`
+              : `<input name="f${i}" type="${type}" ${req === 'required' ? 'required' : ''} ${type === 'number' ? 'min="0"' : ''}>`;
+          return `<div class="field ${full ? 'full' : ''}"><label>${esc(label)}${req === 'required' ? ' *' : ''}</label>${control}</div>`;
+        }).join('')}
+        <div class="form-actions full">
+          <button class="primary-btn" type="submit">＋ Save record</button>
+          <button class="secondary-btn" type="reset">Clear form</button>
+        </div>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Saved records</h3>
+          <p>${arr.length} record(s) in this module</p>
+        </div>
+        <button class="secondary-btn" id="exportBtn">Export CSV ↓</button>
+      </div>
+      <div class="toolbar">
+        <input class="search" id="tableSearch" placeholder="Search records...">
+      </div>
+      <div id="recordsTable">${recordsTable(name, arr)}</div>
+    </div>
+  `;
+}
+
+function recordsTable(name, arr) {
+  if (!arr.length) {
+    return '<div class="empty">No records saved in this module yet.</div>';
+  }
+  const fields = modules[name].fields;
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>${fields.slice(0, 5).map(f => `<th>${esc(f[0])}</th>`).join('')}<th>Action</th></tr>
+        </thead>
+        <tbody>
+          ${arr.map((r, idx) => `
+            <tr data-search="${esc(Object.values(r).join(' ').toLowerCase())}">
+              ${fields.slice(0, 5).map((f, i) => `<td>${esc(r['f' + i] || '—')}</td>`).join('')}
+              <td><button class="secondary-btn delete-row" data-index="${idx}" style="color:#a11d3b;padding:6px 9px">Delete</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderInfo() {
+  return `
+    <div class="welcome">
+      <div>
+        <h1>ⓘ Software Information</h1>
+        <p>About this school management application.</p>
+      </div>
+      <button class="secondary-btn" type="button" data-go="Home">&larr; Back to 14 Modules</button>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Application details</h3>
+          <p>Software identity and developer information</p>
+        </div>
+      </div>
+      <div class="software-info">
+        <div class="info-tile"><small>Software Name</small><b>SCHOOL SAATHI</b></div>
+        <div class="info-tile"><small>Developed By</small><b>LOVELY SAKHA SOLUTION</b></div>
+        <div class="info-tile"><small>School (software information)</small><b>SARASWATI SHISHU MANDIR, ROSERA</b></div>
+        <div class="info-tile"><small>School (login / dashboard branding)</small><b>ANDHRA EDUCATION SOCIETY</b></div>
+        <div class="info-tile"><small>Application Type</small><b>Browser-based frontend prototype</b></div>
+        <div class="info-tile"><small>Data Storage</small><b>This browser · Local storage</b></div>
+      </div>
+      <div class="notice">
+        <b>Important:</b> This standalone HTML demo stores records only in this browser. It does not sync between devices and does not include server-side security, backups, role permissions or a central database. For real student data, connect it to a secure backend and database. The administrator credentials are visible in the page source and are suitable only for a demonstration.
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   INTEGRATED RESULT MANAGEMENT PORTAL RENDERERS & HELPERS
+   ========================================================================= */
+
+function getRmpStudentsInClass(classNum) {
+  return rmpData.students
+    .filter(s => s.classNum === parseInt(classNum, 10))
+    .sort((a, b) => a.rollNo - b.rollNo);
+}
+
+function computeRmpStudentTermTotal(classNum, rollNo, term) {
+  const key = `${classNum}_${rollNo}`;
+  const stuMarks = rmpData.marks[key] || {};
+  const examIds = term === 'TERM2'
+    ? ['periodic', 'copy', 'enrich', 'annual', 'practical']
+    : ['periodic', 'copy', 'enrich', 'halfyearly', 'practical'];
+
+  const maxPerSubject = examIds.reduce((sum, id) => {
+    const ex = RMP_EXAMS.find(e => e.id === id);
+    return sum + (ex ? ex.max : 0);
+  }, 0);
+
+  const fullMarks = maxPerSubject * RMP_SUBJECTS.length;
+  let obtainedTotal = 0;
+
+  RMP_SUBJECTS.forEach(sub => {
+    examIds.forEach(id => {
+      const val = stuMarks[id]?.[sub];
+      if (typeof val === 'number' && !isNaN(val)) {
+        obtainedTotal += val;
+      }
+    });
+  });
+
+  const percentage = fullMarks > 0 ? ((obtainedTotal / fullMarks) * 100).toFixed(2) : '0.00';
+  const passed = parseFloat(percentage) >= 33;
+
+  return { obtainedTotal, fullMarks, percentage, passed };
+}
+
+function buildClassOptionsHtml(selectedVal) {
+  let html = '';
+  for (let c = 1; c <= 12; c++) {
+    html += `<option value="${c}" ${Number(selectedVal) === c ? 'selected' : ''}>Class ${c}</option>`;
+  }
+  return html;
+}
+
+function buildRollOptionsHtml(selectedVal) {
+  let html = '';
+  for (let r = 1; r <= 72; r++) {
+    html += `<option value="${r}" ${Number(selectedVal) === r ? 'selected' : ''}>Roll No ${r}</option>`;
+  }
+  return html;
+}
+
+function renderResultsPortal() {
+  syncSchoolStudentsToRmp();
+
+  const tab = rmpUiState.activeTab;
+  return `
+    <div class="welcome">
+      <div>
+        <h1>🏆 Results Management Portal</h1>
+        <p>Enter subject marks, calculate Term 1 / Term 2 totals & percentages, manage class roll numbers, and view student marksheets.</p>
+      </div>
+      <div class="toolbar no-print" style="margin-bottom:0">
+        <button class="secondary-btn" type="button" id="rmpSyncBtn">↻ Sync Student Management</button>
+        <button class="secondary-btn" type="button" id="rmpExportMarksBtn">Export Marks CSV ↓</button>
+      </div>
+    </div>
+
+    <div class="rmp-subnav no-print" role="tablist">
+      <button class="rmp-tab ${tab === 'marks-entry' ? 'active' : ''}" type="button" data-rmp-tab="marks-entry">
+        <span>📝</span> Subject Marks Entry
+      </button>
+      <button class="rmp-tab ${tab === 'combined' ? 'active' : ''}" type="button" data-rmp-tab="combined">
+        <span>📊</span> Class Total & Percentage
+      </button>
+      <button class="rmp-tab ${tab === 'students' ? 'active' : ''}" type="button" data-rmp-tab="students">
+        <span>🧑‍🎓</span> Add / Manage Students
+      </button>
+      <button class="rmp-tab ${tab === 'student-view' ? 'active' : ''}" type="button" data-rmp-tab="student-view">
+        <span>🎓</span> Student Result & Profile
+      </button>
+    </div>
+
+    <div id="rmpSubContent">
+      ${tab === 'marks-entry' ? renderRmpMarksEntryTab() : ''}
+      ${tab === 'combined' ? renderRmpCombinedTab() : ''}
+      ${tab === 'students' ? renderRmpStudentsTab() : ''}
+      ${tab === 'student-view' ? renderRmpStudentViewTab() : ''}
+    </div>
+  `;
+}
+
+function renderRmpMarksEntryTab() {
+  const examObj = RMP_EXAMS.find(e => e.id === rmpUiState.selectedExam) || RMP_EXAMS[0];
+  const classStudents = getRmpStudentsInClass(rmpUiState.selectedClass);
+
+  let tableSectionHtml = '';
+  if (rmpUiState.marksTableVisible) {
+    if (classStudents.length === 0) {
+      tableSectionHtml = `
+        <div class="rmp-alert">
+          No students are registered in <strong>Class ${rmpUiState.selectedClass}</strong> yet. Switch to <strong>Add / Manage Students</strong> to add students for this class.
+        </div>
+      `;
+    } else {
+      tableSectionHtml = `
+        <div class="panel" style="margin-top:18px">
+          <div class="rmp-meta-strip">
+            <span><strong>Class:</strong> Class ${rmpUiState.selectedClass}</span>
+            <span><strong>Subject:</strong> ${esc(rmpUiState.selectedSubject)}</span>
+            <span><strong>Exam:</strong> ${esc(examObj.name)}</span>
+            <span><strong>Max Marks:</strong> ${examObj.max}</span>
+          </div>
+          <div class="table-wrap">
+            <table id="rmpMarksEntryTable">
+              <thead>
+                <tr>
+                  <th style="width:90px">Roll No</th>
+                  <th>Student Name</th>
+                  <th style="width:170px">Marks Obtained</th>
+                  <th class="no-print" style="width:120px">Row Slip</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${classStudents.map(stu => {
+                  const key = `${rmpUiState.selectedClass}_${stu.rollNo}`;
+                  const existingVal = rmpData.marks[key]?.[examObj.id]?.[rmpUiState.selectedSubject] ?? '';
+                  return `
+                    <tr>
+                      <td>${stu.rollNo}</td>
+                      <td><strong>${esc(stu.name)}</strong></td>
+                      <td>
+                        <input
+                          type="number"
+                          class="rmp-mark-input"
+                          data-roll="${stu.rollNo}"
+                          min="0"
+                          max="${examObj.max}"
+                          step="0.5"
+                          value="${existingVal}"
+                          placeholder="0 - ${examObj.max}"
+                        >
+                      </td>
+                      <td class="no-print">
+                        <button
+                          class="secondary-btn rmp-row-print"
+                          type="button"
+                          data-roll="${stu.rollNo}"
+                          data-name="${esc(stu.name)}"
+                          data-exam="${esc(examObj.name)}"
+                          data-subject="${esc(rmpUiState.selectedSubject)}"
+                          data-max="${examObj.max}"
+                        >🖨 Slip</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="form-actions no-print" style="margin-top:16px">
+            <button class="success-btn" type="button" id="rmpSaveMarksBtn">💾 Save Marks</button>
+            <button class="primary-btn" type="button" id="rmpPrintSubjectBtn">🖨 Print Subject Result</button>
+            <button class="violet-btn" type="button" id="rmpJumpCombinedBtn">📊 View Class Total & %</button>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  return `
+    <div class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h3>Enter Subject Marks</h3>
+          <p>Select Examination, Subject, and Class (1–12), then load students to enter or update marks.</p>
+        </div>
+      </div>
+      <div class="rmp-grid-3">
+        <div class="field">
+          <label for="rmpExamSelect">Select Exam Name</label>
+          <select id="rmpExamSelect">
+            ${RMP_EXAMS.map(ex => `<option value="${ex.id}" ${rmpUiState.selectedExam === ex.id ? 'selected' : ''}>${esc(ex.name)} (Max: ${ex.max})</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label for="rmpSubjectSelect">Select Subject</label>
+          <select id="rmpSubjectSelect">
+            ${RMP_SUBJECTS.map(sub => `<option value="${esc(sub)}" ${rmpUiState.selectedSubject === sub ? 'selected' : ''}>${esc(sub)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label for="rmpClassSelect">Select Class</label>
+          <select id="rmpClassSelect">
+            ${buildClassOptionsHtml(rmpUiState.selectedClass)}
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="primary-btn" type="button" id="rmpLoadMarksBtn">✓ Done (Enter Subject Marks)</button>
+        <button class="violet-btn" type="button" id="rmpOpenCombinedDirectBtn">📊 All Result Total & %</button>
+      </div>
+    </div>
+    ${tableSectionHtml}
+  `;
+}
+
+function renderRmpCombinedTab() {
+  const classNum = rmpUiState.selectedClass;
+  const term = rmpUiState.combinedTerm;
+  const students = getRmpStudentsInClass(classNum);
+
+  let resultHtml = '';
+  if (students.length === 0) {
+    resultHtml = `
+      <div class="rmp-alert">
+        No students found in <strong>Class ${classNum}</strong>. Add students in the <strong>Add / Manage Students</strong> tab first.
+      </div>
+    `;
+  } else {
+    const sample = computeRmpStudentTermTotal(classNum, students[0].rollNo, term);
+    const passCount = students.filter(s => computeRmpStudentTermTotal(classNum, s.rollNo, term).passed).length;
+    const avgPct = (students.reduce((acc, s) => acc + parseFloat(computeRmpStudentTermTotal(classNum, s.rollNo, term).percentage), 0) / students.length).toFixed(2);
+
+    resultHtml = `
+      <div class="rmp-summary-grid">
+        <div class="rmp-summary-card"><span>Selected Class</span><strong>Class ${classNum}</strong></div>
+        <div class="rmp-summary-card"><span>Class Full Marks</span><strong>${sample.fullMarks}</strong></div>
+        <div class="rmp-summary-card"><span>Class Average</span><strong>${avgPct}%</strong></div>
+        <div class="rmp-summary-card"><span>Passed (≥33%)</span><strong>${passCount} / ${students.length}</strong></div>
+      </div>
+
+      <div class="rmp-comb-strip">
+        <div>
+          <strong style="color:#5b21b6;font-size:13px">Combined Grand Total & Percentage — Class ${classNum}</strong>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px">
+            Formula: Periodic (10) + Copy (5) + Enrichment (5) + ${term === 'TERM2' ? 'Annual (80)' : 'Half Yearly (80)'} + Practicals (30) across ${RMP_SUBJECTS.length} subjects
+          </div>
+        </div>
+        <button class="secondary-btn no-print" type="button" onclick="window.print()">🖨 Print All Combined</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:75px">Roll No</th>
+              <th>Student Name</th>
+              <th>Father's Name</th>
+              <th>Obtained Total</th>
+              <th>Class Full Marks</th>
+              <th>Percentage (%)</th>
+              <th>Status</th>
+              <th class="no-print" style="width:130px">Marksheet</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${students.map(stu => {
+              const calc = computeRmpStudentTermTotal(classNum, stu.rollNo, term);
+              return `
+                <tr>
+                  <td>${stu.rollNo}</td>
+                  <td><strong>${esc(stu.name)}</strong></td>
+                  <td>${esc(stu.fatherName)}</td>
+                  <td><strong>${calc.obtainedTotal}</strong></td>
+                  <td>${calc.fullMarks}</td>
+                  <td><strong>${calc.percentage}%</strong></td>
+                  <td><span class="${calc.passed ? 'badge-pass' : 'badge-fail'}">${calc.passed ? 'PASS' : 'NEEDS WORK'}</span></td>
+                  <td class="no-print">
+                    <button class="secondary-btn rmp-inspect-btn" type="button" data-class="${classNum}" data-roll="${stu.rollNo}" data-term="${term}">Inspect</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Combined Class Total & Percentage</h3>
+          <p>Review grand totals, percentages, and pass status for all students in a class.</p>
+        </div>
+      </div>
+      <div class="rmp-grid-2 no-print" style="margin-bottom:16px">
+        <div class="field">
+          <label for="rmpCombClassSelect">Select Class</label>
+          <select id="rmpCombClassSelect">
+            ${buildClassOptionsHtml(classNum)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="rmpCombTermSelect">Select Term</label>
+          <select id="rmpCombTermSelect">
+            <option value="TERM1" ${term === 'TERM1' ? 'selected' : ''}>Term 1 (Periodic + Copy + Enrich + Half Yearly + Practical)</option>
+            <option value="TERM2" ${term === 'TERM2' ? 'selected' : ''}>Term 2 (Periodic + Copy + Enrich + Annual + Practical)</option>
+          </select>
+        </div>
+      </div>
+      ${resultHtml}
+    </div>
+  `;
+}
+
+function renderRmpStudentsTab() {
+  const filterVal = rmpUiState.viewClassFilter;
+  const filtered = filterVal === 'ALL'
+    ? [...rmpData.students].sort((a, b) => a.classNum - b.classNum || a.rollNo - b.rollNo)
+    : getRmpStudentsInClass(parseInt(filterVal, 10));
+
+  return `
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Add Student to Class & Roll Roster</h3>
+          <p>Register students by Class (1 to 12) and Roll Number (1 to 72) for marks entry and marksheets.</p>
+        </div>
+      </div>
+      <form id="rmpAddStudentForm" class="module-form">
+        <div class="field">
+          <label for="rmpAddClass">Select Class (1 to 12) *</label>
+          <select id="rmpAddClass">${buildClassOptionsHtml(rmpUiState.addClass)}</select>
+        </div>
+        <div class="field">
+          <label for="rmpAddRoll">Select Roll No (1 to 72) *</label>
+          <select id="rmpAddRoll">${buildRollOptionsHtml(rmpUiState.addRoll)}</select>
+        </div>
+        <div class="field full">
+          <label for="rmpAddName">Student Full Name *</label>
+          <input id="rmpAddName" type="text" placeholder="Enter Student Name" required>
+        </div>
+        <div class="field">
+          <label for="rmpAddFather">Father's Name</label>
+          <input id="rmpAddFather" type="text" placeholder="Enter Father's Name">
+        </div>
+        <div class="field">
+          <label for="rmpAddMobile">Mobile Number</label>
+          <input id="rmpAddMobile" type="tel" placeholder="Enter Mobile No">
+        </div>
+        <div class="form-actions full">
+          <button class="success-btn" type="submit">＋ Save Student</button>
+          <button class="secondary-btn" type="reset">Clear</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Class-wise Registered Students</h3>
+          <p>View, filter, or delete registered students and their marks.</p>
+        </div>
+        <div class="toolbar" style="margin-bottom:0">
+          <select id="rmpViewClassFilter" style="border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;font-size:12px">
+            <option value="ALL" ${filterVal === 'ALL' ? 'selected' : ''}>All Classes (1 to 12)</option>
+            ${buildClassOptionsHtml(filterVal === 'ALL' ? 0 : filterVal)}
+          </select>
+          <span class="count-pill" id="rmpStudentCountBadge">${filtered.length} ${filtered.length === 1 ? 'Student' : 'Students'}</span>
+          <button class="danger-btn" type="button" id="rmpDeleteClassBtn" ${filterVal === 'ALL' ? 'disabled' : ''}>Delete Selected Class</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:95px">Class</th>
+              <th style="width:85px">Roll No</th>
+              <th>Student Name</th>
+              <th>Father's Name</th>
+              <th>Mobile No</th>
+              <th style="width:165px">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.length === 0
+              ? `<tr><td colspan="6" class="empty">No students found for the selected filter.</td></tr>`
+              : filtered.map(stu => `
+                <tr>
+                  <td>Class ${stu.classNum}</td>
+                  <td>${stu.rollNo}</td>
+                  <td><strong>${esc(stu.name)}</strong></td>
+                  <td>${esc(stu.fatherName)}</td>
+                  <td>${esc(stu.mobile)}</td>
+                  <td>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <button class="secondary-btn rmp-inspect-btn" type="button" data-class="${stu.classNum}" data-roll="${stu.rollNo}" data-term="TERM1" style="padding:6px 9px">Result</button>
+                      <button class="danger-btn rmp-del-stu" type="button" data-class="${stu.classNum}" data-roll="${stu.rollNo}">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderRmpStudentViewTab() {
+  const classStudents = getRmpStudentsInClass(rmpUiState.studentViewClass);
+  let activeStu = classStudents.find(s => s.rollNo === rmpUiState.studentViewRoll) || classStudents[0] || null;
+  if (activeStu) {
+    rmpUiState.studentViewRoll = activeStu.rollNo;
+  } else {
+    rmpUiState.studentViewRoll = null;
+  }
+
+  let bodyHtml = '';
+  if (!activeStu) {
+    bodyHtml = `
+      <div class="rmp-alert">
+        No students available in <strong>Class ${rmpUiState.studentViewClass}</strong>. Add a student first to preview their result or profile.
+      </div>
+    `;
+  } else if (rmpUiState.studentViewTab === 'profile') {
+    bodyHtml = `
+      <div class="rmp-profile-card">
+        <div><strong>Student Name:</strong> ${esc(activeStu.name)}</div>
+        <div><strong>Class:</strong> Class ${activeStu.classNum}</div>
+        <div><strong>Roll Number:</strong> ${activeStu.rollNo}</div>
+        <div><strong>Father's Name:</strong> ${esc(activeStu.fatherName)}</div>
+        <div><strong>Mobile Number:</strong> ${esc(activeStu.mobile)}</div>
+      </div>
+    `;
+  } else {
+    bodyHtml = buildMarksheetBreakdownHtml(activeStu, rmpUiState.studentViewTerm);
+  }
+
+  return `
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Student Result & Profile Preview</h3>
+          <p>Inspect an individual student's marksheet, Term 1 / Term 2 / All Exams totals, or profile details.</p>
+        </div>
+        <div class="toolbar no-print" style="margin-bottom:0">
+          <button class="secondary-btn" type="button" onclick="window.print()">🖨 Print Marksheet</button>
+        </div>
+      </div>
+
+      <div class="rmp-grid-2 no-print" style="margin-bottom:16px">
+        <div class="field">
+          <label for="rmpStuViewClass">Select Class</label>
+          <select id="rmpStuViewClass">
+            ${buildClassOptionsHtml(rmpUiState.studentViewClass)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="rmpStuViewRoll">Select Student</label>
+          <select id="rmpStuViewRoll" ${classStudents.length === 0 ? 'disabled' : ''}>
+            ${classStudents.length === 0
+              ? `<option value="">No students in Class ${rmpUiState.studentViewClass}</option>`
+              : classStudents.map(s => `<option value="${s.rollNo}" ${activeStu && activeStu.rollNo === s.rollNo ? 'selected' : ''}>Roll No ${s.rollNo} — ${esc(s.name)}</option>`).join('')
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="rmp-subnav no-print" style="margin-bottom:16px">
+        <button class="rmp-tab ${rmpUiState.studentViewTab === 'result' ? 'active' : ''}" type="button" data-rmp-stu-tab="result">📄 Exam Result & Total</button>
+        <button class="rmp-tab ${rmpUiState.studentViewTab === 'profile' ? 'active' : ''}" type="button" data-rmp-stu-tab="profile">👤 Student Profile</button>
+      </div>
+
+      ${activeStu && rmpUiState.studentViewTab === 'result' ? `
+        <div class="toolbar no-print">
+          <label for="rmpStuViewTerm" style="font-size:12px;font-weight:750">Select Term:</label>
+          <select id="rmpStuViewTerm" style="border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;font-size:12px">
+            <option value="TERM1" ${rmpUiState.studentViewTerm === 'TERM1' ? 'selected' : ''}>Term 1 (Periodic + Copy + Enrich + Half Yearly + Practical)</option>
+            <option value="TERM2" ${rmpUiState.studentViewTerm === 'TERM2' ? 'selected' : ''}>Term 2 (Periodic + Copy + Enrich + Annual + Practical)</option>
+            <option value="ALL" ${rmpUiState.studentViewTerm === 'ALL' ? 'selected' : ''}>All Exams Breakdown</option>
+          </select>
+        </div>
+      ` : ''}
+
+      ${bodyHtml}
+    </div>
+  `;
+}
+
+function buildMarksheetBreakdownHtml(stu, term) {
+  const key = `${stu.classNum}_${stu.rollNo}`;
+  const stuMarks = rmpData.marks[key] || {};
+
+  if (term === 'ALL') {
+    let grandObt = 0;
+    let grandMax = 0;
+    RMP_SUBJECTS.forEach(sub => {
+      RMP_EXAMS.forEach(ex => {
+        grandMax += ex.max;
+        const v = stuMarks[ex.id]?.[sub];
+        if (typeof v === 'number' && !isNaN(v)) grandObt += v;
+      });
+    });
+    const pct = grandMax > 0 ? ((grandObt / grandMax) * 100).toFixed(2) : '0.00';
+
+    return `
+      <div class="rmp-summary-grid">
+        <div class="rmp-summary-card"><span>Student</span><strong>${esc(stu.name)}</strong></div>
+        <div class="rmp-summary-card"><span>Class & Roll</span><strong>Class ${stu.classNum} · Roll ${stu.rollNo}</strong></div>
+        <div class="rmp-summary-card"><span>All Exams Total</span><strong>${grandObt} / ${grandMax}</strong></div>
+        <div class="rmp-summary-card"><span>Overall Percentage</span><strong>${pct}%</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              ${RMP_EXAMS.map(e => `<th>${esc(e.name)}<br><small>(${e.max})</small></th>`).join('')}
+              <th>Subject Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${RMP_SUBJECTS.map(sub => {
+              let subTotal = 0;
+              let subMax = 0;
+              const cells = RMP_EXAMS.map(ex => {
+                subMax += ex.max;
+                const val = stuMarks[ex.id]?.[sub];
+                if (typeof val === 'number' && !isNaN(val)) {
+                  subTotal += val;
+                  return `<td>${val}</td>`;
+                }
+                return `<td style="color:var(--muted)">-</td>`;
+              }).join('');
+              return `
+                <tr>
+                  <td><strong>${esc(sub)}</strong></td>
+                  ${cells}
+                  <td><strong>${subTotal} / ${subMax}</strong></td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  const activeExams = term === 'TERM2'
+    ? [
+        RMP_EXAMS.find(e => e.id === 'periodic'),
+        RMP_EXAMS.find(e => e.id === 'copy'),
+        RMP_EXAMS.find(e => e.id === 'enrich'),
+        RMP_EXAMS.find(e => e.id === 'annual'),
+        RMP_EXAMS.find(e => e.id === 'practical')
+      ]
+    : [
+        RMP_EXAMS.find(e => e.id === 'periodic'),
+        RMP_EXAMS.find(e => e.id === 'copy'),
+        RMP_EXAMS.find(e => e.id === 'enrich'),
+        RMP_EXAMS.find(e => e.id === 'halfyearly'),
+        RMP_EXAMS.find(e => e.id === 'practical')
+      ];
+
+  const calc = computeRmpStudentTermTotal(stu.classNum, stu.rollNo, term);
+
+  return `
+    <div class="rmp-summary-grid">
+      <div class="rmp-summary-card"><span>Student (Roll ${stu.rollNo})</span><strong>${esc(stu.name)}</strong></div>
+      <div class="rmp-summary-card"><span>Grand Total</span><strong>${calc.obtainedTotal} / ${calc.fullMarks}</strong></div>
+      <div class="rmp-summary-card"><span>Percentage</span><strong>${calc.percentage}%</strong></div>
+      <div class="rmp-summary-card"><span>Status</span><strong><span class="${calc.passed ? 'badge-pass' : 'badge-fail'}">${calc.passed ? 'PASS' : 'NEEDS WORK'}</span></strong></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            ${activeExams.map(e => `<th>${esc(e.name)}<br><small>(Max ${e.max})</small></th>`).join('')}
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${RMP_SUBJECTS.map(sub => {
+            let rowSum = 0;
+            let rowMax = 0;
+            const cols = activeExams.map(ex => {
+              rowMax += ex.max;
+              const v = stuMarks[ex.id]?.[sub];
+              if (typeof v === 'number' && !isNaN(v)) {
+                rowSum += v;
+                return `<td>${v}</td>`;
+              }
+              return `<td style="color:var(--muted)">-</td>`;
+            }).join('');
+            return `
+              <tr>
+                <td><strong>${esc(sub)}</strong></td>
+                ${cols}
+                <td><strong>${rowSum} / ${rowMax}</strong></td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function openStudentMarksheetModal(classNum, rollNo, term) {
+  const stu = rmpData.students.find(s => s.classNum === parseInt(classNum, 10) && s.rollNo === parseInt(rollNo, 10));
+  if (!stu) return;
+  document.getElementById('rmpModalTitle').textContent = `Marksheet — ${stu.name} (Class ${stu.classNum}, Roll ${stu.rollNo})`;
+  document.getElementById('rmpModalBody').innerHTML = `
+    <div style="margin-bottom:14px;font-size:12px;color:var(--muted)">
+      <strong>Father's Name:</strong> ${esc(stu.fatherName)} &nbsp;|&nbsp; <strong>Mobile:</strong> ${esc(stu.mobile)} &nbsp;|&nbsp; <strong>Term:</strong> ${term === 'TERM2' ? 'Term 2' : term === 'ALL' ? 'All Exams' : 'Term 1'}
+    </div>
+    ${buildMarksheetBreakdownHtml(stu, term || 'TERM1')}
+  `;
+  document.getElementById('rmpModalBackdrop').classList.add('open');
+}
+
+function openConfirmModal(title, message, onConfirm) {
+  rmpUiState.pendingConfirmAction = onConfirm;
+  document.getElementById('rmpModalTitle').textContent = title;
+  document.getElementById('rmpModalBody').innerHTML = `
+    <p style="font-size:13px;line-height:1.6;margin:0 0 18px">${esc(message)}</p>
+    <div class="form-actions">
+      <button class="danger-btn" type="button" id="rmpConfirmYesBtn">Confirm Delete</button>
+      <button class="secondary-btn" type="button" id="rmpConfirmCancelBtn">Cancel</button>
+    </div>
+  `;
+  document.getElementById('rmpModalBackdrop').classList.add('open');
+  document.getElementById('rmpConfirmYesBtn').addEventListener('click', () => {
+    const fn = rmpUiState.pendingConfirmAction;
+    closeRmpModal();
+    if (typeof fn === 'function') fn();
+  });
+  document.getElementById('rmpConfirmCancelBtn').addEventListener('click', closeRmpModal);
+}
+
+function closeRmpModal() {
+  rmpUiState.pendingConfirmAction = null;
+  document.getElementById('rmpModalBackdrop').classList.remove('open');
+}
+
+function printSingleMarksSlip(rollNo, name, examName, subject, maxMarks) {
+  const inp = document.querySelector(`#rmpMarksEntryTable .rmp-mark-input[data-roll="${rollNo}"]`);
+  const obtained = inp && inp.value !== '' ? inp.value : 'N/A';
+  const win = window.open('', '_blank', 'width=620,height=420');
+  if (!win) {
+    toast('Popup blocked — using page print instead');
+    window.print();
+    return;
+  }
+  win.document.write(`
+    <html>
+      <head>
+        <title>Student Marks Slip</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 30px; color: #17213b; }
+          table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+          th, td { border: 1px solid #334155; padding: 10px 12px; text-align: left; }
+          th { background: #f1f5f9; }
+        </style>
+      </head>
+      <body>
+        <h2>SCHOOL SAATHI — Subject Marks Slip</h2>
+        <p><strong>Student Name:</strong> ${esc(name)} (Roll No: ${rollNo})</p>
+        <p><strong>Exam:</strong> ${esc(examName)} &nbsp;|&nbsp; <strong>Subject:</strong> ${esc(subject)}</p>
+        <table>
+          <tr><th>Obtained Marks</th><th>Maximum Marks</th></tr>
+          <tr><td><strong>${esc(obtained)}</strong></td><td>${esc(maxMarks)}</td></tr>
+        </table>
+        <script>window.print();<\/script>
+      </body>
+    </html>
+  `);
+  win.document.close();
+}
+
+function exportRmpMarksCSV() {
+  const headers = ['Class', 'Roll No', 'Student Name', 'Father Name', 'Term 1 Total', 'Term 1 %', 'Term 2 Total', 'Term 2 %'];
+  const lines = [headers.map(h => `"${h}"`).join(',')];
+
+  rmpData.students
+    .slice()
+    .sort((a, b) => a.classNum - b.classNum || a.rollNo - b.rollNo)
+    .forEach(stu => {
+      const t1 = computeRmpStudentTermTotal(stu.classNum, stu.rollNo, 'TERM1');
+      const t2 = computeRmpStudentTermTotal(stu.classNum, stu.rollNo, 'TERM2');
+      const row = [
+        `Class ${stu.classNum}`,
+        stu.rollNo,
+        stu.name,
+        stu.fatherName,
+        `${t1.obtainedTotal}/${t1.fullMarks}`,
+        `${t1.percentage}%`,
+        `${t2.obtainedTotal}/${t2.fullMarks}`,
+        `${t2.percentage}%`
+      ];
+      lines.push(row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+    });
+
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'results_management_summary.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Results CSV exported');
+}
+
+function wireResultsPortal() {
+  document.querySelectorAll('[data-rmp-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      rmpUiState.activeTab = btn.dataset.rmpTab;
+      render('Results Management');
+    });
+  });
+
+  const syncBtn = document.getElementById('rmpSyncBtn');
+  if (syncBtn) {
+    syncBtn.addEventListener('click', () => {
+      const added = syncSchoolStudentsToRmp();
+      toast(added > 0 ? `Synced ${added} student(s) from Student Management` : 'Student roster is already synced');
+      render('Results Management');
+    });
+  }
+
+  const expBtn = document.getElementById('rmpExportMarksBtn');
+  if (expBtn) {
+    expBtn.addEventListener('click', exportRmpMarksCSV);
+  }
+
+  document.querySelectorAll('.rmp-inspect-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openStudentMarksheetModal(btn.dataset.class, btn.dataset.roll, btn.dataset.term || 'TERM1');
+    });
+  });
+
+  /* Tab 1: Marks Entry */
+  const examSel = document.getElementById('rmpExamSelect');
+  const subjSel = document.getElementById('rmpSubjectSelect');
+  const clsSel = document.getElementById('rmpClassSelect');
+  const loadMarksBtn = document.getElementById('rmpLoadMarksBtn');
+  const openCombDirectBtn = document.getElementById('rmpOpenCombinedDirectBtn');
+
+  if (examSel) examSel.addEventListener('change', () => { rmpUiState.selectedExam = examSel.value; });
+  if (subjSel) subjSel.addEventListener('change', () => { rmpUiState.selectedSubject = subjSel.value; });
+  if (clsSel) clsSel.addEventListener('change', () => { rmpUiState.selectedClass = parseInt(clsSel.value, 10); });
+
+  if (loadMarksBtn) {
+    loadMarksBtn.addEventListener('click', () => {
+      rmpUiState.selectedExam = examSel.value;
+      rmpUiState.selectedSubject = subjSel.value;
+      rmpUiState.selectedClass = parseInt(clsSel.value, 10);
+      rmpUiState.marksTableVisible = true;
+      render('Results Management');
+    });
+  }
+
+  if (openCombDirectBtn) {
+    openCombDirectBtn.addEventListener('click', () => {
+      rmpUiState.selectedClass = parseInt(clsSel.value, 10);
+      rmpUiState.activeTab = 'combined';
+      render('Results Management');
+    });
+  }
+
+  const saveMarksBtn = document.getElementById('rmpSaveMarksBtn');
+  if (saveMarksBtn) {
+    saveMarksBtn.addEventListener('click', () => {
+      const examObj = RMP_EXAMS.find(e => e.id === rmpUiState.selectedExam);
+      const inputs = document.querySelectorAll('#rmpMarksEntryTable .rmp-mark-input');
+
+      for (const inp of inputs) {
+        if (inp.value === '') continue;
+        const val = parseFloat(inp.value);
+        if (isNaN(val) || val < 0 || val > examObj.max) {
+          toast(`Invalid marks "${inp.value}" for Roll No ${inp.dataset.roll}. Range: 0–${examObj.max}`);
+          inp.focus();
+          return;
+        }
+      }
+
+      inputs.forEach(inp => {
+        const rollNo = parseInt(inp.dataset.roll, 10);
+        const key = `${rmpUiState.selectedClass}_${rollNo}`;
+        if (!rmpData.marks[key]) rmpData.marks[key] = {};
+        if (!rmpData.marks[key][examObj.id]) rmpData.marks[key][examObj.id] = {};
+
+        if (inp.value === '') {
+          delete rmpData.marks[key][examObj.id][rmpUiState.selectedSubject];
+        } else {
+          rmpData.marks[key][examObj.id][rmpUiState.selectedSubject] = parseFloat(inp.value);
+        }
+      });
+
+      saveRmp();
+      toast(`Marks saved for Class ${rmpUiState.selectedClass} · ${rmpUiState.selectedSubject}`);
+    });
+  }
+
+  const printSubBtn = document.getElementById('rmpPrintSubjectBtn');
+  if (printSubBtn) {
+    printSubBtn.addEventListener('click', () => window.print());
+  }
+
+  const jumpCombBtn = document.getElementById('rmpJumpCombinedBtn');
+  if (jumpCombBtn) {
+    jumpCombBtn.addEventListener('click', () => {
+      rmpUiState.activeTab = 'combined';
+      render('Results Management');
+    });
+  }
+
+  document.querySelectorAll('.rmp-row-print').forEach(btn => {
+    btn.addEventListener('click', () => {
+      printSingleMarksSlip(
+        btn.dataset.roll,
+        btn.dataset.name,
+        btn.dataset.exam,
+        btn.dataset.subject,
+        btn.dataset.max
+      );
+    });
+  });
+
+  /* Tab 2: Combined Class Total & Percentage */
+  const combClassSel = document.getElementById('rmpCombClassSelect');
+  const combTermSel = document.getElementById('rmpCombTermSelect');
+  if (combClassSel) {
+    combClassSel.addEventListener('change', () => {
+      rmpUiState.selectedClass = parseInt(combClassSel.value, 10);
+      render('Results Management');
+    });
+  }
+  if (combTermSel) {
+    combTermSel.addEventListener('change', () => {
+      rmpUiState.combinedTerm = combTermSel.value;
+      render('Results Management');
+    });
+  }
+
+  /* Tab 3: Add / Manage Students */
+  const addStuForm = document.getElementById('rmpAddStudentForm');
+  if (addStuForm) {
+    addStuForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const classNum = parseInt(document.getElementById('rmpAddClass').value, 10);
+      const rollNo = parseInt(document.getElementById('rmpAddRoll').value, 10);
+      const name = document.getElementById('rmpAddName').value.trim();
+      const fatherName = document.getElementById('rmpAddFather').value.trim() || '-';
+      const mobile = document.getElementById('rmpAddMobile').value.trim() || '-';
+
+      if (!name) {
+        toast('Please enter Student Full Name');
+        return;
+      }
+
+      rmpUiState.addClass = classNum;
+      rmpUiState.addRoll = rollNo;
+
+      const idx = rmpData.students.findIndex(s => s.classNum === classNum && s.rollNo === rollNo);
+      const record = { classNum, rollNo, name, fatherName, mobile, _created: Date.now() };
+
+      if (idx >= 0) {
+        rmpData.students[idx] = record;
+        toast(`Updated Roll No ${rollNo} in Class ${classNum}`);
+      } else {
+        rmpData.students.push(record);
+        toast(`Added ${name} to Class ${classNum}, Roll No ${rollNo}`);
+      }
+
+      rmpData.students.sort((a, b) => a.classNum - b.classNum || a.rollNo - b.rollNo);
+      saveRmp();
+      render('Results Management');
+    });
+  }
+
+  const viewFilterSel = document.getElementById('rmpViewClassFilter');
+  if (viewFilterSel) {
+    viewFilterSel.addEventListener('change', () => {
+      rmpUiState.viewClassFilter = viewFilterSel.value;
+      render('Results Management');
+    });
+  }
+
+  document.querySelectorAll('.rmp-del-stu').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cls = parseInt(btn.dataset.class, 10);
+      const roll = parseInt(btn.dataset.roll, 10);
+      openConfirmModal(
+        'Delete Student Record',
+        `Delete Roll No ${roll} from Class ${cls} along with saved marks?`,
+        () => {
+          rmpData.students = rmpData.students.filter(s => !(s.classNum === cls && s.rollNo === roll));
+          delete rmpData.marks[`${cls}_${roll}`];
+          saveRmp();
+          toast('Student record deleted');
+          render('Results Management');
+        }
+      );
+    });
+  });
+
+  const delClassBtn = document.getElementById('rmpDeleteClassBtn');
+  if (delClassBtn) {
+    delClassBtn.addEventListener('click', () => {
+      if (rmpUiState.viewClassFilter === 'ALL') return;
+      const cls = parseInt(rmpUiState.viewClassFilter, 10);
+      openConfirmModal(
+        'Delete Class Roster',
+        `Delete ALL students and marks in Class ${cls}?`,
+        () => {
+          rmpData.students = rmpData.students.filter(s => s.classNum !== cls);
+          Object.keys(rmpData.marks).forEach(k => {
+            if (k.startsWith(`${cls}_`)) delete rmpData.marks[k];
+          });
+          rmpUiState.viewClassFilter = 'ALL';
+          saveRmp();
+          toast(`Class ${cls} roster deleted`);
+          render('Results Management');
+        }
+      );
+    });
+  }
+
+  /* Tab 4: Student Result & Profile View */
+  const stuViewClassSel = document.getElementById('rmpStuViewClass');
+  const stuViewRollSel = document.getElementById('rmpStuViewRoll');
+  const stuViewTermSel = document.getElementById('rmpStuViewTerm');
+
+  if (stuViewClassSel) {
+    stuViewClassSel.addEventListener('change', () => {
+      rmpUiState.studentViewClass = parseInt(stuViewClassSel.value, 10);
+      rmpUiState.studentViewRoll = null;
+      render('Results Management');
+    });
+  }
+
+  if (stuViewRollSel) {
+    stuViewRollSel.addEventListener('change', () => {
+      rmpUiState.studentViewRoll = parseInt(stuViewRollSel.value, 10);
+      render('Results Management');
+    });
+  }
+
+  if (stuViewTermSel) {
+    stuViewTermSel.addEventListener('change', () => {
+      rmpUiState.studentViewTerm = stuViewTermSel.value;
+      render('Results Management');
+    });
+  }
+
+  document.querySelectorAll('[data-rmp-stu-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      rmpUiState.studentViewTab = btn.dataset.rmpStuTab;
+      render('Results Management');
+    });
+  });
+}
+
+/* =========================================================================
+   CORE SCHOOL SAATHI NAVIGATION, PER-MODULE LOGIN GATE & EVENT WIRING
+   ========================================================================= */
+
+function requestModuleOpen(name) {
+  if (name === 'Home') {
+    pendingLoginModule = null;
+    render('Home');
+    return;
+  }
+
+  if (unlockedModules[name]) {
+    pendingLoginModule = null;
+    render(name);
+    return;
+  }
+
+  /* Require login every time a locked module is opened */
+  pendingLoginModule = name;
+  render('MODULE_LOGIN_GATE');
+}
+
+function render(name) {
+  document.getElementById('pageTitle').textContent = name;
+  document.getElementById('topCrumb').textContent = `SCHOOL SAATHI / HOME / ${name.toUpperCase()}`;
+  document.querySelectorAll('#nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.module === name);
+  });
+  updateLockIndicators();
+
+  const contentEl = document.getElementById('content');
+  if (name === 'Dashboard') {
+    contentEl.innerHTML = renderDashboard();
+  } else if (name === 'Software Information') {
+    contentEl.innerHTML = renderInfo();
+  } else if (name === 'Results Management') {
+    contentEl.innerHTML = renderResultsPortal();
+  } else {
+    contentEl.innerHTML = renderModule(name);
+  }
+
+  document.getElementById('sidebar').classList.remove('open');
+  wireContent(name);
+}
+
+function wireContent(name) {
+  document.querySelectorAll('[data-go]').forEach(b => {
+    b.addEventListener('click', () => requestModuleAccess(b.dataset.go));
+  });
+
+  if (name === 'Results Management') {
+    wireResultsPortal();
+    return;
+  }
+
+  const form = document.getElementById('recordForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      data._created = Date.now();
+      records[name] = records[name] || [];
+      records[name].push(data);
+      save();
+      if (name === 'Student Management') {
+        syncSchoolStudentsToRmp();
+      }
+      toast('Record saved successfully');
+      render(name);
+    });
+  }
+
+  const search = document.getElementById('tableSearch');
+  if (search) {
+    search.addEventListener('input', () => {
+      const q = search.value.toLowerCase();
+      document.querySelectorAll('#recordsTable tbody tr').forEach(tr => {
+        tr.style.display = tr.dataset.search.includes(q) ? '' : 'none';
+      });
+    });
+  }
+
+  document.querySelectorAll('.delete-row').forEach(b => {
+    b.addEventListener('click', () => {
+      const rowIdx = Number(b.dataset.index);
+      openConfirmModal(
+        'Delete Record',
+        'Are you sure you want to delete this saved record?',
+        () => {
+          records[name].splice(rowIdx, 1);
+          save();
+          render(name);
+          toast('Record deleted');
+        }
+      );
+    });
+  });
+
+  const exp = document.getElementById('exportBtn');
+  if (exp) {
+    exp.addEventListener('click', () => exportCSV(name));
+  }
+}
+
+function exportCSV(name) {
+  const arr = records[name] || [];
+  if (!arr.length) {
+    toast('No records to export');
+    return;
+  }
+  const fields = modules[name].fields;
+  const lines = [
+    fields.map(f => '"' + f[0].replace(/"/g, '""') + '"').join(','),
+    ...arr.map(r => fields.map((f, i) => '"' + String(r['f' + i] || '').replace(/"/g, '""') + '"').join(','))
+  ];
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name.toLowerCase().replaceAll(' ', '_') + '.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* Initialize static UI & navigation listeners */
+document.getElementById('nav').innerHTML = buildSidebarNavHtml();
+
+document.getElementById('goToHomePageBtn').addEventListener('click', () => {
+  switchTopView('home');
+});
+
+document.getElementById('backToWelcomeBtn').addEventListener('click', () => {
+  switchTopView('welcome');
+});
+
+document.getElementById('homeLockAllBtn').addEventListener('click', lockAllModules);
+
+document.getElementById('workspaceToHomeBtn').addEventListener('click', () => {
+  switchTopView('home');
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  closeRmpModal();
+  closeModuleLoginModal();
+  switchTopView('welcome');
+});
+
+document.getElementById('nav').addEventListener('click', e => {
+  const b = e.target.closest('button[data-module]');
+  if (b) requestModuleAccess(b.dataset.module);
+});
+
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+});
+
+/* Per-Module Login Modal handlers */
+document.getElementById('moduleLoginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!pendingLoginModule) return;
+  const uid = document.getElementById('modalUserId').value.trim();
+  const pw = document.getElementById('modalPassword').value;
+  if (isValidCredentials(uid, pw)) {
+    const target = pendingLoginModule;
+    unlockedModules[target] = true;
+    activeAuthenticatedUser = uid;
+    closeModuleLoginModal();
+    toast(`Authenticated for ${target}`);
+    openWorkspaceModule(target);
+  } else {
+    document.getElementById('modalLoginError').style.display = 'block';
+  }
+});
+
+document.getElementById('modalShowPass').addEventListener('click', () => {
+  const inp = document.getElementById('modalPassword');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  document.getElementById('modalShowPass').textContent = inp.type === 'password' ? 'SHOW' : 'HIDE';
+});
+
+document.getElementById('closeModuleLoginBtn').addEventListener('click', closeModuleLoginModal);
+document.getElementById('cancelModuleLoginBtn').addEventListener('click', closeModuleLoginModal);
+document.getElementById('moduleLoginModalBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'moduleLoginModalBackdrop') closeModuleLoginModal();
+});
+
+document.getElementById('rmpCloseModalBtn').addEventListener('click', closeRmpModal);
+document.getElementById('rmpModalBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'rmpModalBackdrop') closeRmpModal();
+});
+
+switchTopView('welcome');
+</script>
+</body>
+</html>
